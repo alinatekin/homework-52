@@ -1,18 +1,35 @@
-import './App.css'
-import Card from "./components/Card/Card.tsx";
-import CardDeck from "./lib/CardDeck.ts";
+import { useState } from 'react';
+import './App.css';
+import CardComponent from './components/Card/CardComponent.tsx';
+import type { CardProps } from './lib/Card';
+import CardDeck from './lib/CardDeck.ts';
 
-const deck = new CardDeck();
-console.log('5 random cards:', deck.getCards(5));
+
 
 const App = () => {
 
+    const [cards, setCards] = useState<CardProps[]>([]);
+
+    const deck = new CardDeck();
+
+    const dealCards = () => {
+        const newCards = deck.getCards(5);
+        setCards(newCards);
+    };
+
   return (
     <>
-      <div className="playingCards faceImages">
-          <Card rank="K" suit="diams"/>
-      </div>
-
+        <div className="playingCards faceImages">
+            {cards.length === 0 ? (
+                <button onClick={dealCards}>Раздать карты</button>
+            ) : (
+                <div>
+                    {cards.map((card, index) => (
+                        <CardComponent key={index} rank={card.rank} suit={card.suit} />
+                    ))}
+                </div>
+            )}
+        </div>
     </>
   )
 };

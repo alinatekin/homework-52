@@ -1,9 +1,7 @@
-interface CardProps {
-    rank: '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | 'J' | 'Q' | 'K' | 'A';
-    suit: 'diams' | 'hearts' | 'clubs' | 'spades';
-}
+import React from 'react';
+import type { CardProps } from '../../lib/Card';
 
-const Card: React.FC<CardProps> = ({ rank, suit }) => {
+const CardComponent: React.FC<CardProps> = ({ rank, suit }) => {
     const suitSymbols: Record<CardProps['suit'], string> = {
         diams: '♦',
         hearts: '♥',
@@ -21,4 +19,6 @@ const Card: React.FC<CardProps> = ({ rank, suit }) => {
     );
 };
 
-export default Card;
+export default CardComponent;
+
+//
