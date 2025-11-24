@@ -14,7 +14,7 @@ const Card: React.FC<CardProps> = ({ rank, suit }) => {
     const suitSymbol = suitSymbols[suit];
 
     return (
-        <span className={`card rank-${rank} ${suit}`}>
+        <span className={`card rank-${rank.toLowerCase()} ${suit}`}>
             <span className="rank">{rank}</span>
             <span className="suit">{suitSymbol}</span>
     </span>
